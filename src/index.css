@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* High-end Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Modern Dark Portfolio Colors */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Vibrant Purple-Blue Gradient Primary */
+    --primary: 259 94% 51%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 276 100% 75%;
+
+    /* Glass Effect Secondary */
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted Glass Elements */
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Electric Cyan Accent */
+    --accent: 191 91% 55%;
+    --accent-foreground: 222 47% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 20%;
+    --input: 222 47% 15%;
+    --ring: 259 94% 51%;
+
+    --radius: 1rem;
+
+    /* Custom Portfolio Gradients for Dark Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(259 94% 51%), hsl(276 100% 75%));
+    --gradient-secondary: linear-gradient(135deg, hsl(191 91% 55%), hsl(259 94% 51%));
+    --gradient-bg: linear-gradient(135deg, hsl(222 47% 7%), hsl(222 47% 11%));
+    --gradient-glass: linear-gradient(135deg, hsla(222 47% 15% / 0.4), hsla(222 47% 20% / 0.2));
+    
+    /* Glass Effect Shadows */
+    --shadow-glass: 0 8px 32px hsla(259 94% 51% / 0.15);
+    --shadow-glow: 0 0 40px hsla(259 94% 51% / 0.3);
+    --shadow-elegant: 0 25px 50px -12px hsla(222 47% 7% / 0.8);
+    
+    /* Smooth Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Particle Animation */
+    --particle-color: hsla(259 94% 51% / 0.3);
+
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 259 94% 51%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 222 47% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 47% 20%;
+    --sidebar-ring: 259 94% 51%;
+  }
+
+  .light {
+    /* Light Mode Colors */
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 259 94% 51%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 276 100% 75%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 191 91% 55%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 259 94% 51%;
+
+    --radius: 1rem;
+
+    /* Custom Portfolio Gradients for Light Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(259 94% 51%), hsl(276 100% 75%));
+    --gradient-secondary: linear-gradient(135deg, hsl(191 91% 55%), hsl(259 94% 51%));
+    --gradient-bg: linear-gradient(135deg, hsl(0 0% 98%), hsl(210 40% 96%));
+    --gradient-glass: linear-gradient(135deg, hsla(0 0% 100% / 0.6), hsla(210 40% 96% / 0.4));
+    
+    /* Glass Effect Shadows for Light Mode */
+    --shadow-glass: 0 8px 32px hsla(259 94% 51% / 0.1);
+    --shadow-glow: 0 0 40px hsla(259 94% 51% / 0.2);
+    --shadow-elegant: 0 25px 50px -12px hsla(222 47% 11% / 0.15);
+    
+    /* Smooth Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Particle Animation */
+    --particle-color: hsla(259 94% 51% / 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Custom Classes */
+  .glass-card {
+    @apply bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/10;
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .gradient-border {
+    position: relative;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes glow {
+    from { box-shadow: var(--shadow-glass); }
+    to { box-shadow: var(--shadow-glow); }
+  }
+  
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: hsl(var(--primary)); }
+  }
+  
+  @keyframes particle {
+    0%, 100% { 
+      transform: translateY(0px) rotate(0deg);
+      opacity: 1;
+    }
+    50% { 
+      transform: translateY(-100px) rotate(180deg);
+      opacity: 0.5;
+    }
+  }
+  
+  @keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .typing-effect {
+    display: inline-block;
+    border-right: 3px solid hsl(var(--primary));
+    animation: blink-caret 1s infinite;
+  }
+  
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--particle-color);
+    border-radius: 50%;
+    animation: particle 6s ease-in-out infinite;
+  }
+  
+  .gradient-bg-animated {
+    background: linear-gradient(270deg, 
+      hsl(var(--background)), 
+      hsl(222 47% 9%), 
+      hsl(var(--background))
+    );
+    background-size: 200% 200%;
+    animation: gradientFlow 8s ease infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter'] antialiased;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
