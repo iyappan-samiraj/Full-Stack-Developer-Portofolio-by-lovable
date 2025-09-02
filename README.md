@@ -68,6 +68,6 @@ Simply open [Lovable](https://lovable.dev/projects/89f6edde-3e3b-4607-bcb8-4d0d6
 
 Yes, you can!
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+To connect a domain, navigate to Project > Settings > Domains and click Connect Domain
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
